@@ -23,7 +23,7 @@ $ErrorActionPreference = 'Continue'
 $perfil = Join-Path $env:TEMP 'reino-patrones-perfil'
 
 # 2) Recorrer las carpetas de imágenes.
-$carpetas = @('diagramas-uml', 'documentacion\infografia')
+$carpetas = @('diagramas-uml', 'documentacion\infografia', 'flujo-agentico')
 foreach ($carpeta in $carpetas) {
     $ruta = Join-Path $raiz $carpeta
     if (-not (Test-Path $ruta)) { continue }

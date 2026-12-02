@@ -1,0 +1,43 @@
+---
+description: Orquesta el flujo agéntico completo para construir el caso de uso del patrón Prototype (análisis, código, pruebas, documentación y revisión).
+argument-hint: [temática]   ej.: rpg
+---
+
+# Orquestador del flujo agéntico · Patrón Prototype
+
+Construye (o reconstruye) el caso de uso del patrón **Prototype** con la
+temática **$ARGUMENTS** (si no se indica, usa «videojuego de rol (RPG)»)
+siguiendo este flujo. Usa la herramienta Agent para delegar en cada subagente
+de `.claude/agents/` y **no avances al paso siguiente hasta que el actual esté
+aprobado**.
+
+## Paso 1 · Análisis 🔍
+Invoca a **analista-de-patrones** con el patrón Prototype y la temática.
+Resultado esperado: `flujo-agentico/especificaciones/prototype.md`.
+
+## Paso 2 · Desarrollo 👨‍💻
+Invoca a **desarrollador-java** con la ruta de la especificación.
+Resultado esperado: código en `codigo-fuente/src/rpg/patrones/prototipo/`,
+compilado sin avisos.
+
+## Paso 3 · Pruebas 🧪
+Invoca a **probador-java**.
+- Si el informe es ❌ **FALLOS** → vuelve al Paso 2 pasando el informe al
+  desarrollador. Máximo **3 vueltas**; si siguen los fallos, detente e informa
+  al usuario.
+
+## Paso 4 · Documentación 📝
+Invoca a **documentador-tecnico**: diagramas UML, infografía, documento `.md`,
+PNG y README.
+
+## Paso 5 · Revisión ✅
+Invoca a **revisor-de-calidad**.
+- Si responde ❌ **CAMBIOS NECESARIOS** → envía cada cambio al agente
+  responsable indicado y repite la revisión (máximo 2 vueltas).
+
+## Cierre
+Muestra al usuario:
+1. Tabla de archivos creados por tipo (código, pruebas, diagramas, docs).
+2. Resultado de las pruebas (superadas / fallidas).
+3. Registra la ejecución en `flujo-agentico/bitacora.md` (fecha, vueltas de
+   corrección y resultado).

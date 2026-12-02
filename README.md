@@ -4,10 +4,12 @@
 
 > Proyecto de **Ingeniería de Software** que implementa en Java el patrón de
 > diseño creacional **Prototype** mediante un caso de uso de **«Reino de
-> Patrones»**, un videojuego de rol (RPG) original. Incluye código comentado en
-> español, pruebas automáticas, diagramas UML, documentación e infografía.
+> Patrones»**, un videojuego de rol (RPG) original. El caso de uso se construye
+> con un **flujo agéntico** de 5 agentes de IA que analizan, programan, prueban,
+> documentan y revisan el patrón. Incluye código comentado en español, pruebas
+> automáticas, diagramas UML, documentación e infografía.
 
-☕ Java 17+ (probado con OpenJDK 26) · 🧪 8 pruebas, 0 fallidas · 📐 2 diagramas UML · 🖼️ 1 infografía · 🇪🇸 100 % en español
+☕ Java 17+ (probado con OpenJDK 26) · 🧪 8 pruebas, 0 fallidas · 📐 2 diagramas UML · 🖼️ 1 infografía · 🤖 5 agentes · 🇪🇸 100 % en español
 
 ![Infografía del patrón Prototype](documentacion/infografia/prototype.png)
 
@@ -21,10 +23,11 @@
 5. [Diagramas UML](#-diagramas-uml)
 6. [Código clave](#-código-clave)
 7. [Pruebas](#-pruebas)
-8. [Documentación](#-documentación)
-9. [Convenciones del código](#-convenciones-del-código)
-10. [Cumplimiento de la tarea](#-cumplimiento-de-la-tarea)
-11. [Tecnologías y referencias](#️-tecnologías-y-referencias)
+8. [Flujo agéntico](#-flujo-agéntico)
+9. [Documentación](#-documentación)
+10. [Convenciones del código](#-convenciones-del-código)
+11. [Cumplimiento de la tarea](#-cumplimiento-de-la-tarea)
+12. [Tecnologías y referencias](#️-tecnologías-y-referencias)
 
 ---
 
@@ -62,7 +65,27 @@ Cada entregable tiene **su propia carpeta**:
 📦 Prototype/
 │
 ├── 📘 README.md                          ← este documento
+├── 📏 CLAUDE.md                          ← reglas comunes para los agentes de IA
 ├── 🙈 .gitignore / .gitattributes
+│
+├── 🤖 .claude/                           ← IMPLEMENTACIÓN DEL FLUJO AGÉNTICO
+│   ├── agents/                           ← los 5 agentes especializados
+│   │   ├── analista-de-patrones.md
+│   │   ├── desarrollador-java.md
+│   │   ├── probador-java.md
+│   │   ├── documentador-tecnico.md
+│   │   └── revisor-de-calidad.md
+│   └── commands/
+│       └── construir-caso-de-uso.md      ← orquestador: /construir-caso-de-uso
+│
+├── 🧭 flujo-agentico/                    ← DOCUMENTACIÓN DEL FLUJO AGÉNTICO
+│   ├── README.md                         ← qué es, cómo funciona y cómo usarlo
+│   ├── diagrama-flujo-agentico.svg / .png
+│   ├── bitacora.md                       ← registro de ejecuciones y correcciones
+│   ├── plantillas/
+│   │   └── especificacion-caso-de-uso.md
+│   └── especificaciones/
+│       └── prototype.md                   ← especificación del caso de uso (agente analista)
 │
 ├── ☕ codigo-fuente/                      ← CÓDIGO JAVA
 │   └── src/rpg/
@@ -201,6 +224,33 @@ Detalle y resultado completo en [documentacion/pruebas.md](documentacion/pruebas
 
 ---
 
+## 🤖 Flujo agéntico
+
+El caso de uso se construye con un **flujo agéntico para Claude Code**: un
+orquestador (`/construir-caso-de-uso`) coordina a **5 agentes especializados**.
+Ningún paso avanza sin la aprobación del anterior, y hay bucles de corrección
+cuando una prueba falla o falta algo de la lista de control.
+
+![Flujo agéntico](flujo-agentico/diagrama-flujo-agentico.png)
+
+| # | Agente | Responsabilidad | Produce |
+|:-:|---|---|---|
+| 1 | 🔍 [`analista-de-patrones`](.claude/agents/analista-de-patrones.md) | Diseña el caso de uso, sus clases y sus pruebas | [especificación](flujo-agentico/especificaciones/prototype.md) |
+| 2 | 👨‍💻 [`desarrollador-java`](.claude/agents/desarrollador-java.md) | Escribe el código comentado y en español | `codigo-fuente/` |
+| 3 | 🧪 [`probador-java`](.claude/agents/probador-java.md) | Escribe y ejecuta las pruebas | `pruebas/` |
+| 4 | 📝 [`documentador-tecnico`](.claude/agents/documentador-tecnico.md) | Crea los diagramas UML, la infografía y los documentos | `diagramas-uml/`, `documentacion/` |
+| 5 | ✅ [`revisor-de-calidad`](.claude/agents/revisor-de-calidad.md) | Verifica la lista de control de la tarea | Aprobado / cambios |
+
+**Uso** (en VS Code con la extensión Claude Code, o en la terminal con `claude`),
+desde la carpeta raíz de este proyecto:
+```text
+/construir-caso-de-uso rpg
+```
+Documentación completa en [flujo-agentico/README.md](flujo-agentico/README.md) y
+registro de la construcción en la [bitácora](flujo-agentico/bitacora.md).
+
+---
+
 ## 📚 Documentación
 
 | Documento | Contenido |
@@ -210,6 +260,8 @@ Detalle y resultado completo en [documentacion/pruebas.md](documentacion/pruebas
 | [documentacion/guia-de-ejecucion.md](documentacion/guia-de-ejecucion.md) | Requisitos, ejecución y solución de problemas |
 | [documentacion/pruebas.md](documentacion/pruebas.md) | Estrategia de pruebas y resultados |
 | [diagramas-uml/README.md](diagramas-uml/README.md) | Diagramas UML y su notación |
+| [flujo-agentico/README.md](flujo-agentico/README.md) | Flujo agéntico: agentes, etapas y cómo usarlo |
+| [CLAUDE.md](CLAUDE.md) | Reglas comunes que respetan todos los agentes |
 
 ---
 
@@ -227,12 +279,15 @@ Detalle y resultado completo en [documentacion/pruebas.md](documentacion/pruebas
 
 | Requisito | Dónde se cumple |
 |---|---|
+| Flujo agéntico para construir el caso de uso | [`.claude/`](.claude/) (5 agentes + orquestador) y [`flujo-agentico/`](flujo-agentico/) |
+| Caso de uso en Java del patrón creacional | [`codigo-fuente/src/rpg/patrones/prototipo/`](codigo-fuente/src/rpg/patrones/prototipo/) |
+| Caso de uso según la temática del proyecto | Temática **videojuego de rol (RPG)**: Plantillas de misiones |
 | Código probado y comprobado | [`pruebas/`](pruebas/): 8 pruebas, 0 fallidas, sin avisos de compilación |
 | Código bien comentado | Javadoc en todas las clases y métodos públicos ([`codigo-fuente/`](codigo-fuente/)) |
 | Variables y textos en español | Todo el código, la salida del programa y la documentación |
 | Organizado correctamente en carpetas | Una carpeta por entregable ([estructura](#-estructura-de-carpetas)) |
 | Diagramas UML | [`diagramas-uml/`](diagramas-uml/): diagrama de clases y diagrama de secuencia |
-| Documentación `.md` (incluido README) | Este README + [`documentacion/`](documentacion/) + [`diagramas-uml/README.md`](diagramas-uml/README.md) |
+| Documentación `.md` (incluido README) | Este README + [`documentacion/`](documentacion/) + [`diagramas-uml/README.md`](diagramas-uml/README.md) + [`flujo-agentico/`](flujo-agentico/) |
 | Estructura de archivos documentada en el README | Sección [Estructura de carpetas](#-estructura-de-carpetas) |
 | Infografía conceptual en la carpeta de documentación | [`documentacion/infografia/`](documentacion/infografia/) |
 | Cargado en el repositorio | Repositorio Git con historial de commits |
@@ -241,7 +296,7 @@ Detalle y resultado completo en [documentacion/pruebas.md](documentacion/pruebas
 
 ## 🛠️ Tecnologías y referencias
 
-**Tecnologías:** Java 17+ (OpenJDK 26) · PowerShell / Bash · SVG · Git.
+**Tecnologías:** Java 17+ (OpenJDK 26) · PowerShell / Bash · SVG · Git · Claude Code (agentes y comandos).
 
 **Referencias**
 - Gamma, E., Helm, R., Johnson, R. y Vlissides, J. (1994). *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley.
