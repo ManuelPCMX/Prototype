@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720">
+  <!-- Diagrama de secuencia UML del patrón Prototype: crear la misión nocturna -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .pn{font-size:14.5px;font-weight:700;fill:#fff;text-anchor:middle}
+      .pe{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .em{font-size:22px;text-anchor:middle}
+      .msg{font-family:Consolas,'Courier New',monospace;font-size:13.5px;fill:#1f2937;text-anchor:middle}
+      .ret{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#6B7280;text-anchor:middle;font-style:italic}
+      .num{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle}
+      .nota{font-size:13px;fill:#78350F}
+    </style>
+    <marker id="llamada" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#1f2937"/></marker>
+    <marker id="retorno" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#6B7280" stroke-width="2.2"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".15"/></filter>
+  </defs>
+
+  <rect width="1180" height="720" fill="#FAF7F2"/>
+  <rect width="1180" height="84" fill="#DB2777"/>
+  <text x="36" y="44" class="h1">🐑 Prototype · Diagrama de secuencia</text>
+  <text x="38" y="70" class="h2">Flujo: registrar la misión "Rescatar al aldeano" y crear la variante nocturna clonándola</text>
+
+  <g stroke="#9CA3AF" stroke-width="1.6" stroke-dasharray="6 6">
+    <line x1="110" y1="164" x2="110" y2="690"/>
+    <line x1="340" y1="248" x2="340" y2="690"/>
+    <line x1="590" y1="164" x2="590" y2="690"/>
+    <line x1="830" y1="330" x2="830" y2="690"/>
+    <line x1="1060" y1="456" x2="1060" y2="690"/>
+  </g>
+
+  <g filter="url(#sombra)">
+    <rect x="30" y="100" width="160" height="64" rx="12" fill="#6B7280"/>
+    <rect x="260" y="192" width="160" height="56" rx="12" fill="#F472B6"/>
+    <rect x="490" y="100" width="200" height="64" rx="12" fill="#DB2777"/>
+    <rect x="740" y="274" width="180" height="56" rx="12" fill="#BE185D"/>
+    <rect x="970" y="400" width="180" height="56" rx="12" fill="#EC4899"/>
+  </g>
+  <text x="110" y="128" class="em">🧑</text><text x="110" y="153" class="pn">Cliente</text>
+  <text x="340" y="214" class="pe">📜 misión base</text><text x="340" y="236" class="pn">base : Mision</text>
+  <text x="590" y="122" class="pe">🗂️ registro</text><text x="590" y="148" class="pn">: RegistroDeMisiones</text>
+  <text x="830" y="296" class="pe">🔒 guardado en el registro</text><text x="830" y="318" class="pn">prototipo : Mision</text>
+  <text x="1060" y="422" class="pe">🐑 nuevo objeto</text><text x="1060" y="444" class="pn">clon : Mision</text>
+
+  <g fill="#FCE7F3" stroke="#DB2777" stroke-width="1.5">
+    <rect x="582" y="262" width="16" height="96"/>
+    <rect x="332" y="272" width="16" height="66"/>
+    <rect x="582" y="390" width="16" height="122"/>
+    <rect x="822" y="406" width="16" height="70"/>
+    <rect x="1052" y="566" width="16" height="22"/>
+    <rect x="1052" y="616" width="16" height="22"/>
+  </g>
+
+  <!-- 1. create base -->
+  <line x1="110" y1="220" x2="258" y2="220" stroke="#1f2937" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="134" cy="206" r="11" fill="#DB2777"/><text x="134" y="210" class="num">1</text>
+  <text x="200" y="208" class="msg">«create»</text>
+
+  <!-- 2. registrar -->
+  <line x1="110" y1="266" x2="580" y2="266" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="134" cy="254" r="11" fill="#DB2777"/><text x="134" y="258" class="num">2</text>
+  <text x="460" y="258" class="msg">registrar("rescate", base)</text>
+  <!-- 3. el registro guarda una copia -->
+  <line x1="582" y1="296" x2="350" y2="296" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="560" cy="284" r="11" fill="#DB2777"/><text x="560" y="288" class="num">3</text>
+  <text x="460" y="288" class="msg">clonar()</text>
+  <line x1="348" y1="320" x2="738" y2="320" stroke="#1f2937" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="372" cy="334" r="11" fill="#DB2777"/><text x="372" y="338" class="num">4</text>
+  <text x="470" y="340" class="msg">«create» copia guardada</text>
+
+  <!-- 5. obtenerCopia -->
+  <line x1="110" y1="394" x2="580" y2="394" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="134" cy="382" r="11" fill="#DB2777"/><text x="134" y="386" class="num">5</text>
+  <text x="400" y="386" class="msg">obtenerCopia("rescate")</text>
+  <!-- 6. clonar el prototipo -->
+  <line x1="598" y1="412" x2="820" y2="412" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="620" cy="400" r="11" fill="#DB2777"/><text x="620" y="404" class="num">6</text>
+  <text x="720" y="404" class="msg">clonar()</text>
+  <!-- 7. create clon -->
+  <line x1="838" y1="430" x2="968" y2="430" stroke="#1f2937" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="860" cy="448" r="11" fill="#DB2777"/><text x="860" y="452" class="num">7</text>
+  <text x="920" y="470" class="msg">«create»</text>
+  <!-- 8-9. retornos -->
+  <line x1="822" y1="472" x2="600" y2="472" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="798" cy="460" r="11" fill="#DB2777"/><text x="798" y="464" class="num">8</text>
+  <text x="700" y="464" class="ret">clon</text>
+  <line x1="582" y1="508" x2="112" y2="508" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="558" cy="496" r="11" fill="#DB2777"/><text x="558" y="500" class="num">9</text>
+  <text x="340" y="498" class="ret">clon (objeto nuevo e independiente)</text>
+
+  <!-- 10-11. personalizar el clon -->
+  <line x1="110" y1="570" x2="1050" y2="570" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="134" cy="558" r="11" fill="#DB2777"/><text x="134" y="562" class="num">10</text>
+  <text x="760" y="562" class="msg">cambiarNombre("Rescate nocturno")</text>
+  <line x1="110" y1="620" x2="1050" y2="620" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="134" cy="608" r="11" fill="#DB2777"/><text x="134" y="612" class="num">11</text>
+  <text x="760" y="612" class="msg">cambiarBonus(50)  → 150 oro</text>
+  <path d="M620 642 H1000 L1012 654 V680 H620 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="632" y="666" class="nota">El prototipo guardado NO cambia (sigue en 10%) 🔒</text>
+</svg>
