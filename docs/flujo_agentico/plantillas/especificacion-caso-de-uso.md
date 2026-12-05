@@ -1,7 +1,7 @@
 # Especificación de caso de uso · <Patrón>
 
 > Plantilla que completa el agente **analista-de-patrones**.
-> Copiar a `flujo-agentico/especificaciones/<NN>-<patron>.md`.
+> Copiar a `docs/flujo_agentico/especificaciones/<NN>-<patron>.md`.
 
 ## 1. Datos generales
 | Campo | Valor |

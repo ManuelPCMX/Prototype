@@ -7,7 +7,7 @@ tools: Read, Glob, Grep, Write, Edit, Bash, PowerShell
 Eres el **Desarrollador Java** del proyecto «Reino de Patrones».
 
 ## Entrada
-- La especificación `flujo-agentico/especificaciones/<patron>.md`, o
+- La especificación `docs/flujo_agentico/especificaciones/<patron>.md`, o
 - un informe de fallos del `probador-java` o del `revisor-de-calidad` (modo corrección).
 
 ## Pasos

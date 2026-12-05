@@ -4,62 +4,114 @@
 
 > Proyecto de **Ingeniería de Software** que implementa en Java el patrón de
 > diseño creacional **Prototype** mediante un caso de uso de **«Reino de
-> Patrones»**, un videojuego de rol (RPG) original. El caso de uso se construye
-> con un **flujo agéntico** de 5 agentes de IA que analizan, programan, prueban,
-> documentan y revisan el patrón. Incluye código comentado en español, pruebas
-> automáticas, diagramas UML, documentación e infografía.
+> Patrones»**, un videojuego de rol (RPG) original. Se crean misiones nuevas
+> **copiando una misión prototipo ya configurada**, en lugar de reconstruir a
+> mano su configuración. El trabajo se hizo con un **flujo agéntico** de 5
+> agentes de IA y con validación humana del equipo.
 
-☕ Java 17+ (probado con OpenJDK 26) · 🧪 8 pruebas, 0 fallidas · 📐 2 diagramas UML · 🖼️ 1 infografía · 🤖 5 agentes · 🇪🇸 100 % en español
+☕ Java 17+ (probado con OpenJDK 26) · 🧪 8 pruebas, 0 fallidas · 📐 2 diagramas UML (SVG) · 🖼️ 1 infografía · 🤖 5 agentes · 🇪🇸 100 % en español
 
-![Infografía del patrón Prototype](documentacion/infografia/prototype.png)
+![Infografía del patrón Prototype](docs/infografia_patron.png)
 
 ---
 
 ## 📑 Contenido
-1. [¿Qué es el patrón Prototype?](#-qué-es-el-patrón-prototype)
-2. [Caso de uso](#-caso-de-uso)
-3. [Estructura de carpetas](#-estructura-de-carpetas)
-4. [Inicio rápido](#-inicio-rápido)
-5. [Diagramas UML](#-diagramas-uml)
-6. [Código clave](#-código-clave)
-7. [Pruebas](#-pruebas)
-8. [Flujo agéntico](#-flujo-agéntico)
-9. [Documentación](#-documentación)
-10. [Convenciones del código](#-convenciones-del-código)
+1. [Problema y caso de uso](#-problema-y-caso-de-uso)
+2. [Patrón aplicado](#-patrón-aplicado)
+3. [Estrategia de copia: profunda](#-estrategia-de-copia-profunda)
+4. [Estructura de carpetas](#-estructura-de-carpetas)
+5. [Requisitos](#-requisitos)
+6. [Instrucciones para ejecutar](#-instrucciones-para-ejecutar)
+7. [Diagramas UML](#-diagramas-uml)
+8. [Pruebas](#-pruebas)
+9. [Flujo agéntico](#-flujo-agéntico)
+10. [Documentación](#-documentación)
 11. [Cumplimiento de la tarea](#-cumplimiento-de-la-tarea)
 12. [Tecnologías y referencias](#️-tecnologías-y-referencias)
 
 ---
 
-## 💡 ¿Qué es el patrón Prototype?
-
-> El patrón **Prototype** crea objetos nuevos **copiando (clonando) un objeto modelo** ya configurado, en lugar de crearlos desde cero.
+## 🎮 Problema y caso de uso
 
 | | |
 |---|---|
-| **Tipo** | Patrón **creacional** (se ocupa de *cómo se crean los objetos*) |
-| **Origen** | *Design Patterns*, Gamma, Helm, Johnson y Vlissides — «Gang of Four» (1994) |
-| **Idea clave** | Cada objeto sabe clonarse a sí mismo (`clonar()`), y un registro guarda los modelos y entrega siempre copias. |
-
-La definición conceptual completa, con analogía, ventajas y desventajas, está en
-la [infografía](documentacion/infografia/prototype.png) y en
-[documentacion/prototype.md](documentacion/prototype.md).
+| **Problema** | El juego tiene muchas misiones parecidas («Rescatar al aldeano», «Rescate nocturno», «Rescate heroico»). Cada misión necesita nombre, lista de objetivos, recompensa y bonificación validada. Configurar cada una desde cero **repite trabajo costoso** y facilita errores. |
+| **Caso de uso** | **Crear variantes de una misión clonando una misión base.** Se configura una sola vez la misión «Rescatar al aldeano» y se registra en `RegistroDeMisiones`. Cada variante se obtiene como **copia** del prototipo y solo se cambia lo necesario. El prototipo original nunca se modifica. |
+| **Actor** | El diseñador de niveles del juego (representado por la clase cliente `DemostracionPrototipo`). |
 
 ---
 
-## 🎮 Caso de uso
-**Plantillas de misiones**
+## 💡 Patrón aplicado
 
-| | |
-|---|---|
-| **Problema** | El juego tiene muchas misiones parecidas («Rescatar al aldeano», «Rescate nocturno», «Rescate heroico»). Configurar cada una desde cero repite trabajo y facilita errores. |
-| **Solución** | Se registra una misión base en `RegistroDeMisiones`. Cada variante se obtiene como **clon profundo** y solo se cambia lo necesario. El prototipo guardado nunca se modifica. |
+> El patrón **Prototype** (patrón **creacional**, *Gang of Four*, 1994) crea
+> objetos nuevos **copiando (clonando) un objeto modelo** ya configurado, en
+> lugar de crearlos desde cero.
+
+| Rol del patrón | Clase | Archivo |
+|---|---|---|
+| **Prototipo** (interfaz) | `Prototipo<T>` con el método `clonar()` | [Prototipo.java](codigo-fuente/src/rpg/patrones/prototipo/Prototipo.java) |
+| **Prototipo concreto** | `Mision` (implementa `clonar()` con un constructor de copia) | [Mision.java](codigo-fuente/src/rpg/patrones/prototipo/Mision.java) |
+| **Registro de prototipos** | `RegistroDeMisiones` (guarda prototipos y entrega siempre copias) | [RegistroDeMisiones.java](codigo-fuente/src/rpg/patrones/prototipo/RegistroDeMisiones.java) |
+| **Cliente** | `DemostracionPrototipo` (pide copias y las personaliza) | [DemostracionPrototipo.java](codigo-fuente/src/rpg/patrones/prototipo/DemostracionPrototipo.java) |
+
+```java
+// Uso: pedir una copia al registro y personalizarla.
+Mision nocturna = registro.obtenerCopia("rescate");
+nocturna.cambiarNombre("Rescate nocturno");
+nocturna.cambiarBonus(50);   // 100 oro + 50 % = 150 oro
+```
+
+**¿Por qué una interfaz propia y no `Cloneable`?** `Object.clone()` hace una copia
+superficial, lanza una excepción comprobada y no tiene tipo genérico. Con
+`Prototipo<T>` la copia es explícita, tipada y fácil de leer.
+
+---
+
+## 🧬 Estrategia de copia: profunda
+
+**Decisión:** `Mision.clonar()` hace una **copia profunda**. El caso de uso
+exige que cada variante sea **independiente** del prototipo: si el diseñador
+agrega un objetivo a «Rescate heroico», la misión base no debe recibirlo.
+
+`Mision` tiene un **objeto mutable anidado**: la lista `objetivos`. Con una
+copia superficial, el original y la copia **compartirían la misma lista**, y
+agregar un objetivo a la copia también lo agregaría al original. Por eso el
+constructor de copia crea una lista nueva:
+
+```java
+private Mision(Mision original) {
+    this.nombre = original.nombre;                          // String: inmutable, se puede compartir
+    this.objetivos = new ArrayList<>(original.objetivos);   // lista mutable: SE DUPLICA
+    this.recompensaBase = original.recompensaBase;          // int: se copia por valor
+    this.porcentajeBonus = original.porcentajeBonus;        // int: se copia por valor
+}
+
+@Override
+public Mision clonar() {
+    return new Mision(this);
+}
+```
+
+| Campo | Tipo | ¿Mutable? | Cómo se copia |
+|---|---|:-:|---|
+| `nombre` | `String` | No | Se comparte la referencia (es seguro porque un `String` no puede cambiar) |
+| `objetivos` | `List<String>` | **Sí** | **Se crea una lista nueva** con los mismos elementos (los `String` de dentro son inmutables) |
+| `recompensaBase` | `int` | — | Copia por valor |
+| `porcentajeBonus` | `int` | — | Copia por valor |
+
+**Protecciones adicionales:**
+- `RegistroDeMisiones.registrar()` guarda **una copia** del objeto recibido, así
+  quien lo registró no puede alterar el prototipo guardado.
+- `RegistroDeMisiones.obtenerCopia()` **nunca entrega el original**, solo copias.
+- `obtenerObjetivos()` devuelve una lista de solo lectura (`List.copyOf`), así
+  nadie puede modificar la lista interna desde fuera.
+
+La copia y la independencia se **demuestran en ejecución** (ver la salida más
+abajo) y se comprueban en las pruebas automáticas.
 
 ---
 
 ## 📁 Estructura de carpetas
-
-Cada entregable tiene **su propia carpeta**:
 
 ```text
 📦 Prototype/
@@ -68,7 +120,7 @@ Cada entregable tiene **su propia carpeta**:
 ├── 📏 CLAUDE.md                          ← reglas comunes para los agentes de IA
 ├── 🙈 .gitignore / .gitattributes
 │
-├── 🤖 .claude/                           ← IMPLEMENTACIÓN DEL FLUJO AGÉNTICO
+├── 🤖 .claude/                           ← implementación del flujo agéntico
 │   ├── agents/                           ← los 5 agentes especializados
 │   │   ├── analista-de-patrones.md
 │   │   ├── desarrollador-java.md
@@ -78,59 +130,64 @@ Cada entregable tiene **su propia carpeta**:
 │   └── commands/
 │       └── construir-caso-de-uso.md      ← orquestador: /construir-caso-de-uso
 │
-├── 🧭 flujo-agentico/                    ← DOCUMENTACIÓN DEL FLUJO AGÉNTICO
-│   ├── README.md                         ← qué es, cómo funciona y cómo usarlo
-│   ├── diagrama-flujo-agentico.svg / .png
-│   ├── bitacora.md                       ← registro de ejecuciones y correcciones
-│   ├── plantillas/
-│   │   └── especificacion-caso-de-uso.md
-│   └── especificaciones/
-│       └── prototype.md                   ← especificación del caso de uso (agente analista)
-│
 ├── ☕ codigo-fuente/                      ← CÓDIGO JAVA
 │   └── src/rpg/
 │       ├── Principal.java                ← punto de entrada (main)
 │       ├── utilidades/
 │       │   └── Consola.java              ← formato de la salida por consola
-│       └── patrones/prototipo/             ← CLASES DEL PATRÓN
-│           ├── Prototipo.java                   ← «Prototipo» (interfaz genérica)
-│           ├── Mision.java                      ← «Prototipo concreto» con copia profunda
-│           ├── RegistroDeMisiones.java          ← «Registro de prototipos»
-│           └── DemostracionPrototipo.java       ← cliente: ejecuta el caso de uso
+│       └── patrones/prototipo/           ← CLASES DEL PATRÓN
+│           ├── Prototipo.java            ← «Prototipo» (interfaz genérica)
+│           ├── Mision.java               ← «Prototipo concreto» con copia profunda
+│           ├── RegistroDeMisiones.java   ← «Registro de prototipos»
+│           └── DemostracionPrototipo.java ← «Cliente»: ejecuta el caso de uso
 │
 ├── 🧪 pruebas/                           ← PRUEBAS AUTOMÁTICAS
 │   └── src/rpg/pruebas/
 │       ├── Verificador.java              ← mini marco de pruebas (sin dependencias)
-│       ├── PruebasPrototipo.java          ← 8 pruebas del patrón
+│       ├── PruebasPrototipo.java         ← 8 pruebas del patrón
 │       └── EjecutorDePruebas.java        ← ejecuta las pruebas
 │
-├── 📐 diagramas-uml/                     ← DIAGRAMAS UML (SVG + PNG)
-│   ├── README.md                         ← notación y galería
-│   ├── diagrama-clases.svg / .png
-│   └── diagrama-secuencia.svg / .png
-│
-├── 📚 documentacion/                     ← DOCUMENTACIÓN
-│   ├── README.md                         ← índice
-│   ├── prototype.md                       ← el patrón explicado a fondo
+├── 📚 docs/                              ← DOCUMENTACIÓN Y ENTREGABLES
+│   ├── flujo_agentico.md                 ← flujo de trabajo asistido (entregable 4)
+│   ├── infografia_patron.png             ← infografía del patrón (entregable 6)
+│   ├── uml/                              ← diagramas UML, solo SVG (entregable 5)
+│   │   ├── diagrama-clases.svg
+│   │   └── diagrama-secuencia.svg
+│   ├── README.md                         ← índice de la documentación
+│   ├── prototype.md                      ← el patrón explicado a fondo
+│   ├── diagramas-uml.md                  ← notación de los diagramas
 │   ├── guia-de-ejecucion.md              ← requisitos y solución de problemas
 │   ├── pruebas.md                        ← estrategia y resultados
-│   └── infografia/
-│       └── prototype.svg / .png           ← INFOGRAFÍA CONCEPTUAL
+│   ├── fuentes/
+│   │   └── infografia_patron.svg         ← fuente editable de la infografía
+│   └── flujo_agentico/                   ← material de apoyo del flujo agéntico
+│       ├── bitacora.md                   ← registro de ejecuciones y correcciones
+│       ├── diagrama-flujo-agentico.svg / .png
+│       ├── especificaciones/prototype.md ← especificación del caso de uso
+│       └── plantillas/especificacion-caso-de-uso.md
 │
 └── ⚙️ scripts/                            ← AUTOMATIZACIÓN
     ├── compilar.ps1 / compilar.sh
     ├── ejecutar.ps1 / ejecutar.sh
     ├── probar.ps1   / probar.sh
-    └── generar-imagenes.ps1              ← convierte los SVG en PNG
+    └── generar-imagenes.ps1              ← exporta la infografía SVG a PNG
 ```
 
 > La carpeta `bin/` se crea al compilar y no se sube al repositorio.
 
 ---
 
-## 🚀 Inicio rápido
+## 🧰 Requisitos
 
-**Requisito:** JDK 17 o superior (`java -version`). No se necesita Maven ni internet.
+- **JDK 17 o superior** (`java -version` y `javac -version` deben funcionar).
+- No se necesita Maven, Gradle, ninguna librería externa ni conexión a internet.
+- Opcional: PowerShell (Windows) o Bash (Linux, macOS o Git Bash) para los scripts.
+
+---
+
+## 🚀 Instrucciones para ejecutar
+
+Desde la carpeta raíz del proyecto:
 
 **Windows (PowerShell)**
 ```powershell
@@ -144,11 +201,20 @@ Cada entregable tiene **su propia carpeta**:
 ./scripts/probar.sh
 ```
 
-Si PowerShell bloquea los scripts: `powershell -ExecutionPolicy Bypass -File .\scripts\probar.ps1`.
-Más detalles en la [guía de ejecución](documentacion/guia-de-ejecucion.md).
+**Manual (sin scripts)**
+```bash
+javac -encoding UTF-8 -d bin/app $(find codigo-fuente/src -name "*.java")
+java -Dstdout.encoding=UTF-8 -cp bin/app rpg.Principal
+```
 
-<details>
-<summary><b>Salida del programa (clic para ver)</b></summary>
+Si PowerShell bloquea los scripts: `powershell -ExecutionPolicy Bypass -File .\scripts\ejecutar.ps1`.
+Más detalles en la [guía de ejecución](docs/guia-de-ejecucion.md).
+
+### Salida del programa
+
+La sección **«Verificación: copia e independencia»** demuestra en ejecución que
+la copia conserva los valores del original, que es otro objeto y que
+modificarla (incluida su lista de objetivos) no cambia el original.
 
 ```text
 ======================================================================
@@ -157,55 +223,36 @@ Más detalles en la [guía de ejecución](documentacion/guia-de-ejecucion.md).
 
   Flujo del caso de uso
 ----------------------------------------------------------------------
-   [1] Se registra el prototipo: Rescatar al aldeano [Llegar a la cueva, Derrotar al jefe] +10% = 110 oro
-   [2] Clon + cambios: Rescate nocturno [Llegar a la cueva, Derrotar al jefe] +50% = 150 oro
-   [3] Clon + cambios: Rescate heroico [Llegar a la cueva, Derrotar al jefe, Proteger al aldeano] +10% = 220 oro
+   [1] Se configura y registra el prototipo: Rescatar al aldeano [Llegar a la cueva, Derrotar al jefe] +10% = 110 oro
+   [2] Copia + cambios: Rescate nocturno [Llegar a la cueva, Derrotar al jefe] +50% = 150 oro
+   [3] Copia + cambios: Rescate heroico [Llegar a la cueva, Derrotar al jefe, Proteger al aldeano] +10% = 220 oro
    [4] Prototipo original intacto: Rescatar al aldeano [Llegar a la cueva, Derrotar al jefe] +10% = 110 oro
-   * ¿El clon es otro objeto? SÍ
+
+  Verificación: copia e independencia
+----------------------------------------------------------------------
+   * Original: Rescatar al aldeano [Llegar a la cueva, Derrotar al jefe] +10% = 110 oro
+   * Copia:    Rescatar al aldeano [Llegar a la cueva, Derrotar al jefe] +10% = 110 oro
+   * ¿La copia es un objeto distinto del original? SÍ
+   * ¿La copia conserva los valores configurados?   SÍ
+   * Copia modificada:            Rescate de prueba [Llegar a la cueva, Derrotar al jefe, Escapar del dragón] +90% = 190 oro
+   * Original tras modificarla:   Rescatar al aldeano [Llegar a la cueva, Derrotar al jefe] +10% = 110 oro
+   * ¿El original quedó sin cambios? SÍ  (objetivos del original: 2, de la copia: 3)
+   * Estrategia: COPIA PROFUNDA (la lista de objetivos se duplica en cada clon).
 
 Fin de la aventura. ¡Gracias por jugar en el Reino de Patrones!
 ```
-</details>
 
 ---
 
 ## 📐 Diagramas UML
 
-| Diagrama de clases | Diagrama de secuencia |
+Se entregan **únicamente en formato SVG** dentro de [`docs/uml/`](docs/uml/).
+
+| Diagrama de clases (roles del patrón) | Diagrama de secuencia (caso de uso) |
 |:-:|:-:|
-| Estructura, roles y relaciones | Flujo del caso de uso paso a paso |
-| [<img src="diagramas-uml/diagrama-clases.png" width="420">](diagramas-uml/diagrama-clases.png) | [<img src="diagramas-uml/diagrama-secuencia.png" width="420">](diagramas-uml/diagrama-secuencia.png) |
+| [<img src="docs/uml/diagrama-clases.svg" width="420">](docs/uml/diagrama-clases.svg) | [<img src="docs/uml/diagrama-secuencia.svg" width="420">](docs/uml/diagrama-secuencia.svg) |
 
-Notación explicada en [diagramas-uml/README.md](diagramas-uml/README.md).
-
----
-
-## 🧩 Código clave
-```java
-public class Mision implements Prototipo<Mision> {
-
-    // Constructor de copia: hace la copia PROFUNDA (nueva lista de objetivos).
-    private Mision(Mision original) {
-        this.nombre = original.nombre;
-        this.objetivos = new ArrayList<>(original.objetivos);
-        this.recompensaBase = original.recompensaBase;
-        this.porcentajeBonus = original.porcentajeBonus;
-    }
-
-    @Override
-    public Mision clonar() {
-        return new Mision(this);
-    }
-}
-
-// Uso: pedir una copia al registro y personalizarla.
-Mision nocturna = registro.obtenerCopia("rescate");
-nocturna.cambiarNombre("Rescate nocturno");
-nocturna.cambiarBonus(50);   // 100 oro + 50 % = 150 oro
-```
-**¿Por qué una interfaz propia y no `Cloneable`?** `Object.clone()` hace una copia
-superficial, lanza una excepción comprobada y no tiene tipo genérico. Con
-`Prototipo<T>` la copia es explícita, tipada y fácil de leer.
+Notación explicada en [docs/diagramas-uml.md](docs/diagramas-uml.md).
 
 ---
 
@@ -220,34 +267,21 @@ superficial, lanza una excepción comprobada y no tiene tipo genérico. Con
 - ✅ Modificar la misión después de registrarla no altera el registro.
 - ✅ Una clave inexistente lanza `IllegalArgumentException`.
 
-Detalle y resultado completo en [documentacion/pruebas.md](documentacion/pruebas.md).
+Detalle y resultado completo en [docs/pruebas.md](docs/pruebas.md).
 
 ---
 
 ## 🤖 Flujo agéntico
 
-El caso de uso se construye con un **flujo agéntico para Claude Code**: un
-orquestador (`/construir-caso-de-uso`) coordina a **5 agentes especializados**.
-Ningún paso avanza sin la aprobación del anterior, y hay bucles de corrección
-cuando una prueba falla o falta algo de la lista de control.
+El caso de uso se construyó con un **flujo agéntico para Claude Code**: un
+orquestador (`/construir-caso-de-uso`) coordina a **5 agentes especializados**
+(analista, desarrollador, probador, documentador y revisor), y el **equipo
+valida** cada resultado antes de entregarlo.
 
-![Flujo agéntico](flujo-agentico/diagrama-flujo-agentico.png)
+![Flujo agéntico](docs/flujo_agentico/diagrama-flujo-agentico.png)
 
-| # | Agente | Responsabilidad | Produce |
-|:-:|---|---|---|
-| 1 | 🔍 [`analista-de-patrones`](.claude/agents/analista-de-patrones.md) | Diseña el caso de uso, sus clases y sus pruebas | [especificación](flujo-agentico/especificaciones/prototype.md) |
-| 2 | 👨‍💻 [`desarrollador-java`](.claude/agents/desarrollador-java.md) | Escribe el código comentado y en español | `codigo-fuente/` |
-| 3 | 🧪 [`probador-java`](.claude/agents/probador-java.md) | Escribe y ejecuta las pruebas | `pruebas/` |
-| 4 | 📝 [`documentador-tecnico`](.claude/agents/documentador-tecnico.md) | Crea los diagramas UML, la infografía y los documentos | `diagramas-uml/`, `documentacion/` |
-| 5 | ✅ [`revisor-de-calidad`](.claude/agents/revisor-de-calidad.md) | Verifica la lista de control de la tarea | Aprobado / cambios |
-
-**Uso** (en VS Code con la extensión Claude Code, o en la terminal con `claude`),
-desde la carpeta raíz de este proyecto:
-```text
-/construir-caso-de-uso rpg
-```
-Documentación completa en [flujo-agentico/README.md](flujo-agentico/README.md) y
-registro de la construcción en la [bitácora](flujo-agentico/bitacora.md).
+Objetivo, entradas, pasos, agentes y herramientas, archivos generados y
+validación humana: **[docs/flujo_agentico.md](docs/flujo_agentico.md)**.
 
 ---
 
@@ -255,42 +289,36 @@ registro de la construcción en la [bitácora](flujo-agentico/bitacora.md).
 
 | Documento | Contenido |
 |---|---|
-| [documentacion/prototype.md](documentacion/prototype.md) | Definición, caso de uso, participantes, código, ventajas y desventajas |
-| [documentacion/infografia/](documentacion/infografia/) | Infografía conceptual del patrón (SVG y PNG) |
-| [documentacion/guia-de-ejecucion.md](documentacion/guia-de-ejecucion.md) | Requisitos, ejecución y solución de problemas |
-| [documentacion/pruebas.md](documentacion/pruebas.md) | Estrategia de pruebas y resultados |
-| [diagramas-uml/README.md](diagramas-uml/README.md) | Diagramas UML y su notación |
-| [flujo-agentico/README.md](flujo-agentico/README.md) | Flujo agéntico: agentes, etapas y cómo usarlo |
+| [docs/flujo_agentico.md](docs/flujo_agentico.md) | Flujo de trabajo asistido por IA y validación humana |
+| [docs/uml/](docs/uml/) | Diagrama de clases y diagrama de secuencia (SVG) |
+| [docs/infografia_patron.png](docs/infografia_patron.png) | Infografía: definición, funcionamiento, cuándo usarlo, ventajas y limitaciones |
+| [docs/prototype.md](docs/prototype.md) | Definición, caso de uso, participantes, código, ventajas y desventajas |
+| [docs/guia-de-ejecucion.md](docs/guia-de-ejecucion.md) | Requisitos, ejecución y solución de problemas |
+| [docs/pruebas.md](docs/pruebas.md) | Estrategia de pruebas y resultados |
 | [CLAUDE.md](CLAUDE.md) | Reglas comunes que respetan todos los agentes |
-
----
-
-## 📏 Convenciones del código
-
-- **Todo en español**: clases, métodos, variables, comentarios y mensajes.
-- **Identificadores sin tildes ni ñ**; los textos y comentarios sí llevan tildes.
-- **Javadoc en cada clase y cada método público**, indicando el **rol en el patrón**.
-- **Validación de datos** con mensajes de error claros.
-- **Sin dependencias externas**: solo el JDK.
 
 ---
 
 ## ✅ Cumplimiento de la tarea
 
-| Requisito | Dónde se cumple |
+**Criterios de aceptación del patrón Prototype**
+
+| Criterio | Dónde se cumple |
 |---|---|
-| Flujo agéntico para construir el caso de uso | [`.claude/`](.claude/) (5 agentes + orquestador) y [`flujo-agentico/`](flujo-agentico/) |
-| Caso de uso en Java del patrón creacional | [`codigo-fuente/src/rpg/patrones/prototipo/`](codigo-fuente/src/rpg/patrones/prototipo/) |
-| Caso de uso según la temática del proyecto | Temática **videojuego de rol (RPG)**: Plantillas de misiones |
-| Código probado y comprobado | [`pruebas/`](pruebas/): 8 pruebas, 0 fallidas, sin avisos de compilación |
-| Código bien comentado | Javadoc en todas las clases y métodos públicos ([`codigo-fuente/`](codigo-fuente/)) |
-| Variables y textos en español | Todo el código, la salida del programa y la documentación |
-| Organizado correctamente en carpetas | Una carpeta por entregable ([estructura](#-estructura-de-carpetas)) |
-| Diagramas UML | [`diagramas-uml/`](diagramas-uml/): diagrama de clases y diagrama de secuencia |
-| Documentación `.md` (incluido README) | Este README + [`documentacion/`](documentacion/) + [`diagramas-uml/README.md`](diagramas-uml/README.md) + [`flujo-agentico/`](flujo-agentico/) |
-| Estructura de archivos documentada en el README | Sección [Estructura de carpetas](#-estructura-de-carpetas) |
-| Infografía conceptual en la carpeta de documentación | [`documentacion/infografia/`](documentacion/infografia/) |
-| Cargado en el repositorio | Repositorio Git con historial de commits |
+| Copia un prototipo conservando sus valores y permite modificar la copia sin cambiar el original | `Mision.clonar()` y `RegistroDeMisiones.obtenerCopia()`; pasos 2 a 4 de la demo |
+| Evita compartir objetos mutables anidados y define si la copia es profunda o superficial | Copia **profunda**: la lista `objetivos` se duplica ([estrategia](#-estrategia-de-copia-profunda)) |
+| Demuestra en ejecución la copia y la independencia; estrategia documentada en el README | Sección «Verificación: copia e independencia» de la [salida](#salida-del-programa) y este README |
+
+**Entregables obligatorios**
+
+| # | Entregable | Dónde |
+|:-:|---|---|
+| 1 | URL del repositorio Git | `https://github.com/ManuelPCMX/Prototype` |
+| 2 | Código Java ejecutable, organizado en carpetas y en español | [`codigo-fuente/`](codigo-fuente/), [`pruebas/`](pruebas/), [`scripts/`](scripts/) |
+| 3 | README con problema, caso de uso, patrón, estructura, requisitos y ejecución | Este archivo |
+| 4 | `docs/flujo_agentico.md` | [docs/flujo_agentico.md](docs/flujo_agentico.md) |
+| 5 | UML de clases y de secuencia, solo SVG, en `docs/uml/` | [docs/uml/](docs/uml/) |
+| 6 | `docs/infografia_patron.png` | [docs/infografia_patron.png](docs/infografia_patron.png) |
 
 ---
 

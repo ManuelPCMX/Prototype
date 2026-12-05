@@ -1,12 +1,12 @@
 # 📐 Diagramas UML · Patrón Prototype
 
 Diagramas necesarios para entender el caso de uso **Plantillas de misiones**. Están en
-formato **SVG** (vectorial, editable) y **PNG** (imagen).
+formato **SVG** (vectorial). Se entregan **únicamente en SVG** dentro de `docs/uml/`.
 
 | Archivo | Qué muestra |
 |---|---|
-| [diagrama-clases](diagrama-clases.png) ([SVG](diagrama-clases.svg)) | Clases, su **rol en el patrón**, atributos, métodos y relaciones |
-| [diagrama-secuencia](diagrama-secuencia.png) ([SVG](diagrama-secuencia.svg)) | El **flujo** del caso de uso, con los pasos numerados en orden |
+| [diagrama-clases.svg](uml/diagrama-clases.svg) | Clases, su **rol en el patrón**, atributos, métodos y relaciones |
+| [diagrama-secuencia.svg](uml/diagrama-secuencia.svg) | El **flujo** del caso de uso, con los pasos numerados en orden |
 
 ## Notación usada
 | Símbolo | Significado |
@@ -23,7 +23,7 @@ formato **SVG** (vectorial, editable) y **PNG** (imagen).
 | Círculos numerados | Orden de los pasos del flujo |
 
 ## Diagrama de clases
-![Diagrama de clases](diagrama-clases.png)
+![Diagrama de clases](uml/diagrama-clases.svg)
 
 ## Diagrama de secuencia
-![Diagrama de secuencia](diagrama-secuencia.png)
+![Diagrama de secuencia](uml/diagrama-secuencia.svg)

@@ -15,10 +15,10 @@ archivos: solo verificas e informas.
 | 3 | Variables, métodos y textos están en español | desarrollador-java |
 | 4 | `compilar` no muestra avisos y `probar` termina con 0 fallos | desarrollador-java / probador-java |
 | 5 | Hay al menos 5 pruebas del patrón y cubren su propiedad esencial | probador-java |
-| 6 | Existen `diagrama-clases.svg/.png` y `diagrama-secuencia.svg/.png` | documentador-tecnico |
+| 6 | Existen `docs/uml/diagrama-clases.svg` y `docs/uml/diagrama-secuencia.svg` y en `docs/uml/` solo hay SVG | documentador-tecnico |
 | 7 | Los nombres de los diagramas coinciden con el código | documentador-tecnico |
-| 8 | Existe la infografía `.svg/.png` y es principalmente visual | documentador-tecnico |
-| 9 | Existe `documentacion/<patron>.md` | documentador-tecnico |
+| 8 | Existe `docs/infografia_patron.png` con definición, funcionamiento, cuándo usarlo, ventajas y limitaciones | documentador-tecnico |
+| 9 | Existen `docs/<patron>.md` y `docs/flujo_agentico.md` (objetivo, entradas, pasos, agentes, archivos generados, validación humana) | documentador-tecnico |
 | 10 | `README.md` menciona el patrón y la estructura está actualizada | documentador-tecnico |
 
 ## Salida

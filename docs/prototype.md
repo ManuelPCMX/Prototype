@@ -3,7 +3,7 @@
 > **Definición:** el patrón Prototype crea objetos nuevos **copiando (clonando)
 > un objeto modelo** ya configurado, en lugar de crearlos desde cero.
 
-![Infografía Prototype](infografia/prototype.png)
+![Infografía Prototype](infografia_patron.png)
 
 ## 1. Caso de uso en el RPG
 | | |
@@ -13,10 +13,10 @@
 
 ## 2. Estructura UML
 ### Diagrama de clases
-![Diagrama de clases Prototype](../diagramas-uml/diagrama-clases.png)
+![Diagrama de clases Prototype](uml/diagrama-clases.svg)
 
 ### Diagrama de secuencia
-![Diagrama de secuencia Prototype](../diagramas-uml/diagrama-secuencia.png)
+![Diagrama de secuencia Prototype](uml/diagrama-secuencia.svg)
 
 ## 3. Participantes
 | Clase | Rol | Archivo |

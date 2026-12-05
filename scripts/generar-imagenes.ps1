@@ -1,8 +1,8 @@
 ﻿# =====================================================================
-#  generar-imagenes.ps1 - Convierte todos los .svg del proyecto a .png
+#  generar-imagenes.ps1 - Exporta a PNG la infografía y el diagrama del flujo
 #  Usa Microsoft Edge o Google Chrome en modo "headless" (sin ventana).
 #  Uso:  .\scripts\generar-imagenes.ps1
-#  Cada archivo .png queda junto a su .svg (mismo nombre).
+#  Los diagramas UML (docs\uml\) se entregan solo en SVG.
 # =====================================================================
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
@@ -22,22 +22,25 @@ $ErrorActionPreference = 'Continue'
 # Perfil temporal para no interferir con el navegador del usuario.
 $perfil = Join-Path $env:TEMP 'reino-patrones-perfil'
 
-# 2) Recorrer las carpetas de imágenes.
-$carpetas = @('diagramas-uml', 'documentacion\infografia', 'flujo-agentico')
-foreach ($carpeta in $carpetas) {
-    $ruta = Join-Path $raiz $carpeta
-    if (-not (Test-Path $ruta)) { continue }
-    Get-ChildItem -Recurse -Filter *.svg $ruta | ForEach-Object {
-        # Leer ancho y alto declarados en la etiqueta <svg>.
-        $contenido = Get-Content $_.FullName -Raw -Encoding UTF8
-        $ancho = [regex]::Match($contenido, 'width="(\d+)"').Groups[1].Value
-        $alto = [regex]::Match($contenido, 'height="(\d+)"').Groups[1].Value
-        $png = [IO.Path]::ChangeExtension($_.FullName, '.png')
-        $url = ([Uri]$_.FullName).AbsoluteUri
+# 2) Imágenes que se exportan a PNG (origen SVG -> destino PNG).
+#    Los diagramas UML de docs\uml\ se entregan SOLO en SVG y no se exportan.
+$imagenes = @(
+    @{ Svg = 'docs\fuentes\infografia_patron.svg'; Png = 'docs\infografia_patron.png' },
+    @{ Svg = 'docs\flujo_agentico\diagrama-flujo-agentico.svg'; Png = 'docs\flujo_agentico\diagrama-flujo-agentico.png' }
+)
+foreach ($imagen in $imagenes) {
+    $svg = Join-Path $raiz $imagen.Svg
+    $png = Join-Path $raiz $imagen.Png
+    if (-not (Test-Path $svg)) { Write-Host "No existe: $($imagen.Svg)"; continue }
 
-        # Captura de pantalla del SVG con su tamaño exacto (escala 2x para mayor nitidez).
-        & $navegador --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 `
-            "--user-data-dir=$perfil" "--window-size=$ancho,$alto" "--screenshot=$png" $url 2>&1 | Out-Null
-        Write-Host "PNG generado: $($_.Name) -> $([IO.Path]::GetFileName($png))"
-    }
+    # Leer ancho y alto declarados en la etiqueta <svg>.
+    $contenido = Get-Content $svg -Raw -Encoding UTF8
+    $ancho = [regex]::Match($contenido, 'width="(\d+)"').Groups[1].Value
+    $alto = [regex]::Match($contenido, 'height="(\d+)"').Groups[1].Value
+    $url = ([Uri]$svg).AbsoluteUri
+
+    # Captura de pantalla del SVG con su tamaño exacto (escala 2x para mayor nitidez).
+    & $navegador --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 `
+        "--user-data-dir=$perfil" "--window-size=$ancho,$alto" "--screenshot=$png" $url 2>&1 | Out-Null
+    Write-Host "PNG generado: $($imagen.Svg) -> $($imagen.Png)"
 }

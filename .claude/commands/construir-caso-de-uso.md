@@ -13,7 +13,7 @@ aprobado**.
 
 ## Paso 1 · Análisis 🔍
 Invoca a **analista-de-patrones** con el patrón Prototype y la temática.
-Resultado esperado: `flujo-agentico/especificaciones/prototype.md`.
+Resultado esperado: `docs/flujo_agentico/especificaciones/prototype.md`.
 
 ## Paso 2 · Desarrollo 👨‍💻
 Invoca a **desarrollador-java** con la ruta de la especificación.
@@ -39,5 +39,5 @@ Invoca a **revisor-de-calidad**.
 Muestra al usuario:
 1. Tabla de archivos creados por tipo (código, pruebas, diagramas, docs).
 2. Resultado de las pruebas (superadas / fallidas).
-3. Registra la ejecución en `flujo-agentico/bitacora.md` (fecha, vueltas de
+3. Registra la ejecución en `docs/flujo_agentico/bitacora.md` (fecha, vueltas de
    corrección y resultado).

@@ -2,21 +2,29 @@
 
 Índice de la documentación del proyecto **Reino de Patrones — Prototype**.
 
-![Infografía Prototype](infografia/prototype.png)
+![Infografía Prototype](infografia_patron.png)
 
-## Documentos
+## Entregables
+| Archivo | Contenido |
+|---|---|
+| [flujo_agentico.md](flujo_agentico.md) | Flujo de trabajo asistido: objetivo, entradas, pasos, agentes y herramientas, archivos generados y validación humana |
+| [uml/diagrama-clases.svg](uml/diagrama-clases.svg) | Diagrama de clases con los roles del patrón (solo SVG) |
+| [uml/diagrama-secuencia.svg](uml/diagrama-secuencia.svg) | Diagrama de secuencia del caso de uso (solo SVG) |
+| [infografia_patron.png](infografia_patron.png) | Infografía del equipo: definición, funcionamiento, cuándo usarlo, ventajas y limitaciones |
+
+## Documentos de apoyo
 | Documento | Contenido |
 |---|---|
 | [prototype.md](prototype.md) | El patrón explicado a fondo: definición, caso de uso, participantes, código, pruebas, ventajas y desventajas |
-| [infografia/prototype.png](infografia/prototype.png) · [SVG](infografia/prototype.svg) | Infografía con la definición conceptual del patrón |
+| [diagramas-uml.md](diagramas-uml.md) | Notación usada en los diagramas UML |
 | [guia-de-ejecucion.md](guia-de-ejecucion.md) | Requisitos, compilación, ejecución y solución de problemas |
 | [pruebas.md](pruebas.md) | Estrategia de pruebas y resultados (8 pruebas) |
-| [../diagramas-uml/README.md](../diagramas-uml/README.md) | Diagramas UML de clases y de secuencia |
+| [flujo_agentico/](flujo_agentico/) | Bitácora, especificación, plantilla y diagrama del flujo agéntico |
+| [fuentes/infografia_patron.svg](fuentes/infografia_patron.svg) | Fuente vectorial editable de la infografía |
 
 ## Sobre la infografía
 Resume el patrón de forma **visual**: definición, analogía de la vida real,
 problema frente a solución, funcionamiento en 4 pasos, cuándo usarlo, ventajas
-y desventajas, y el código del caso de uso.
-
-- `prototype.svg`: formato vectorial (nítido a cualquier tamaño y editable).
-- `prototype.png`: imagen lista para Word, PowerPoint o cualquier plataforma.
+y limitaciones, y el código del caso de uso. Se edita en
+`fuentes/infografia_patron.svg` y se exporta a `infografia_patron.png` con
+`scripts/generar-imagenes.ps1`.

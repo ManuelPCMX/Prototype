@@ -14,8 +14,8 @@ Recibes un **patrón creacional** y una **temática**. Diseñas un caso de uso
 1. Lee `CLAUDE.md` para conocer las convenciones.
 2. Revisa el código existente en `codigo-fuente/src/rpg/patrones/` para no
    repetir un caso de uso ya implementado.
-3. Copia la plantilla `flujo-agentico/plantillas/especificacion-caso-de-uso.md`
-   en `flujo-agentico/especificaciones/<patron>.md` y complétala:
+3. Copia la plantilla `docs/flujo_agentico/plantillas/especificacion-caso-de-uso.md`
+   en `docs/flujo_agentico/especificaciones/<patron>.md` y complétala:
    - Problema de la temática que resuelve el patrón.
    - Tabla de clases con su **rol en el patrón** (Creador, Producto, Director…).
    - Flujo numerado del caso de uso (lo que mostrará la demostración).

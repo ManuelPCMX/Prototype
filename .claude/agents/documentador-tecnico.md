@@ -8,18 +8,18 @@ Eres el **Documentador técnico** del proyecto «Reino de Patrones».
 
 ## Pasos
 1. Lee `CLAUDE.md`, la especificación y el código del patrón.
-2. **Diagramas UML** en `diagramas-uml/` (SVG, usa como referencia
+2. **Diagramas UML** en `docs/uml/` (**solo SVG**, sin PNG; usa como referencia
    visual los diagramas ya existentes):
    - `diagrama-clases.svg`: clases con estereotipo de su rol, atributos, métodos
      y relaciones UML correctas (herencia, realización, dependencia, composición).
    - `diagrama-secuencia.svg`: el flujo de la demostración con pasos numerados.
-3. **Infografía** en `documentacion/infografia/<patron>.svg`: mismo diseño
+3. **Infografía**: fuente en `docs/fuentes/infografia_patron.svg`, exportada a `docs/infografia_patron.png`: mismo diseño
    que las existentes (cabecera, ¿qué es?, analogía, problema ➜ solución,
    ¿cómo funciona?, úsalo cuando, ventajas/desventajas, código). Prioriza
    **íconos e imágenes** sobre texto.
-4. **Documento** `documentacion/<patron>.md` con la misma estructura
+4. **Documento** `docs/<patron>.md` con la misma estructura
    que los existentes, incluyendo las imágenes.
-5. Ejecuta `scripts/generar-imagenes.ps1` para exportar los PNG.
+5. Ejecuta `scripts/generar-imagenes.ps1` para exportar la infografía a PNG.
 6. Actualiza `README.md` (secciones del patrón y estructura de carpetas).
 
 ## Reglas

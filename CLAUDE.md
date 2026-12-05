@@ -23,11 +23,11 @@ Caso de uso actual: **Plantillas de misiones**.
 5. **Pruebas sin dependencias externas** en `pruebas/src/rpg/pruebas/`
    (`PruebasPrototipo`, registrada en `EjecutorDePruebas`).
 6. **Documentación del patrón**:
-   - Diagramas UML: `diagramas-uml/diagrama-clases.svg` y `diagramas-uml/diagrama-secuencia.svg`.
-   - Infografía: `documentacion/infografia/prototype.svg`.
-   - Documento: `documentacion/prototype.md`.
-   - Especificación: `flujo-agentico/especificaciones/prototype.md`.
-7. Las imágenes se escriben en **SVG** y se exportan a PNG con
+   - Diagramas UML: `docs/uml/diagrama-clases.svg` y `docs/uml/diagrama-secuencia.svg` (**solo SVG**).
+   - Infografía: `docs/infografia_patron.png` (fuente: `docs/fuentes/infografia_patron.svg`).
+   - Documento: `docs/prototype.md` y flujo agéntico: `docs/flujo_agentico.md`.
+   - Especificación: `docs/flujo_agentico/especificaciones/prototype.md`.
+7. Las imágenes se escriben en **SVG**; solo la infografía y el diagrama del flujo se exportan a PNG con
    `scripts/generar-imagenes.ps1`.
 
 ## Comandos

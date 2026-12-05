@@ -13,6 +13,7 @@ agrega una fila al terminar.
 |---|---|---|---|---|---|---|
 | 30/11/2026 | 1 · cafetería | Combos promocionales | 1 (aviso `this-escape` del compilador) | 0 | 8 / 8 | ✅ Aprobado (temática reemplazada) |
 | 30/11/2026 | 2 · RPG | Plantillas de misiones | 0 | 0 | 8 / 8 | ✅ Aprobado |
+| 04/12/2026 | 3 · RPG | Plantillas de misiones | 0 | 1 (validación humana: rutas `docs/`, UML solo SVG, estrategia de copia, demo de independencia) | 8 / 8 | ✅ Aprobado |
 
 ## Observaciones
 - La versión 1 usaba la temática «cafetería»; se cambió a «videojuego de rol
